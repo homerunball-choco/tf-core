@@ -1,6 +1,6 @@
 locals {
   org       = "tf-core"
-  project   = "lab02"
+  project   = "gallery"
   namespace = "${local.org}-${local.project}"
 
   vpc_id = data.aws_vpc.default.id
@@ -9,7 +9,7 @@ locals {
     name = "instance"
 
     assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
-    
+
     policy_arn = data.aws_iam_policy.aws_instance_core.arn
   }
 

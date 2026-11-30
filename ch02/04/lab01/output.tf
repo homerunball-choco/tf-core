@@ -3,7 +3,7 @@ output "instance" {
 }
 
 output "instance_public_ip" {
-    value = "aws_instance.ssm_test.public_ip"
+  value = "aws_instance.ssm_test.public_ip"
 }
 
 output "sg_instance_id" {

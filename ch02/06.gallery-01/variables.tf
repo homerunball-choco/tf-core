@@ -10,10 +10,20 @@ variable "instance_type" {
 
 variable "service_port" {
   type    = number
-  default = 80
+  default = 8080
+
+  validation {
+    condition     = 0 < var.service_port && var.service_port < 65535
+    error_message = "port는 0에서 65535사이의 정수여야 합니다."
+  }
 }
 
 variable "cidr_blocks" {
   type    = list(string)
   default = ["127.0.0.0/32"]
+
+  validation {
+    condition     = length(var.cidr_blocks) > 0
+    error_message = "cidr blocks은 최소 1개 이상 cidr를 포함해야 합니다."
+  }
 }
