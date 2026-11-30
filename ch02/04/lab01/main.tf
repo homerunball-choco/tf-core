@@ -14,12 +14,13 @@ resource "aws_iam_role_policy_attachment" "instance" {
   role = aws_iam_role.instance.name
 
   # 권한 정책
-  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+  policy_arn = local.iamrole.policy_arn
 }
 
 # IAM profile
 resource "aws_iam_instance_profile" "instance" {
   name = "${local.namespace}-iamprofile-instance"
+
   role = aws_iam_role.instance.name
 
   tags = {
@@ -52,9 +53,8 @@ resource "aws_security_group" "instance" {
 
 # 인스턴스 만들기
 resource "aws_instance" "ssm_test" {
-  ami                    = local.instance.ami
-  instance_type          = local.instance.instance_type
-  associate_public_ip_address = local.instance.associate_public_ip_address
+  ami                         = local.instance.ami
+  instance_type               = local.instance.instance_type
 
   vpc_security_group_ids = [aws_security_group.instance.id]
   iam_instance_profile   = aws_iam_instance_profile.instance.name
@@ -63,6 +63,6 @@ resource "aws_instance" "ssm_test" {
   depends_on = [aws_iam_role_policy_attachment.instance]
 
   tags = {
-    Name = "${local.namespace}-instance-ssm-test"
+    Name = "${local.namespace}-instance-ssm-${local.instance.name}"
   }
 }

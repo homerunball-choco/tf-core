@@ -1,3 +1,3 @@
 output "instance" {
-    value = aws_security_group.instance.id
+  value = aws_security_group.instance.id
 }
