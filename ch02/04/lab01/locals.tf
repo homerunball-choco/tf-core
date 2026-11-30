@@ -1,6 +1,6 @@
 locals {
-  org = "tf-core"
-  project = "lab01"
+  org       = "tf-core"
+  project   = "lab01"
   namespace = "${local.org}-${local.project}"
 
   iamrole = {
@@ -25,11 +25,11 @@ locals {
   instance = {
     name = "ssm-test"
 
-    ami = "ami-03f8d2bb26cac5e1e"
+    ami           = "ami-03f8d2bb26cac5e1e"
     instance_type = "t3.small"
 
     allow_access = {
-      port = 80
+      port       = 80
       cidr_block = ["0.0.0.0/0"]
     }
   }

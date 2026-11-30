@@ -9,12 +9,12 @@ variable "port" {
 }
 
 variable "associate_public_ip_address" {
-  type = bool
+  type    = bool
   default = false
 }
 
 variable "cidr_block" {
-  type = list(string)
+  type    = list(string)
   default = ["10.0.1.0/16", "10.0.2.0/16", "10.0.3.0/16"]
 }
 
