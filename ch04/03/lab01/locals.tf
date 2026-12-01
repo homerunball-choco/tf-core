@@ -4,7 +4,7 @@ locals {
   namespace = "${local.org}-${local.project}"
 
   s3bucket = {
-    name   = "tfstate"
+    name = "tfstate"
 
     bucket = "${local.org}-tfstate-kdt16"
 
