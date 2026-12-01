@@ -20,7 +20,7 @@ variable "service_port" {
 
 variable "cidr_blocks" {
   type    = list(string)
-  default = ["127.0.0.0/32"]
+  default = ["0.0.0.0/0"]
 
   validation {
     condition     = length(var.cidr_blocks) > 0
