@@ -1,19 +1,11 @@
 terraform {
-  required_version = ">= 1.14.0"
+  required_version = ">= 1.17.0"
 
   required_providers {
     aws = {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
-  }
-
-  backend "s3" {
-    bucket       = "tf-core-tfstate-kdt16"
-    key          = "10.03/lab01/infra/terraform.tfstate"
-    region       = "ap-northeast-2"
-    encrypt      = true
-    use_lockfile = true
   }
 }
 
@@ -24,7 +16,8 @@ provider "aws" {
     tags = {
       Organization = local.org
       Project      = local.project
-      ManagedBy    = "Terraform"
+      Managedby    = "Terraform"
+
     }
   }
 }
